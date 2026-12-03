@@ -14,7 +14,7 @@ You can use AdvantageScope in two modes:
 
   1. Start the WPILib Robot Simulator (or connect your laptop to the robot's network).
   2. In AdvantageScope, choose **File** -> **Connect to Simulator** (or **File** -> **Connect to Robot** using your team number / NetworkTables 4).
-  3. Expand the topic tree in the left sidebar to browse your published ``Telemetry`` and ``TelemetryTable`` entries in real time.
+  3. Expand ``NT/Telemetry/`` in the left sidebar (the default NetworkTables prefix registered by ``RobotBase``) to browse your ``Telemetry`` and ``TelemetryTable`` entries in real time.
 
 * **Log Replay Mode (Post-Test & Post-Match Analysis)**:
 
@@ -27,28 +27,31 @@ Following the `Hello, Telemetry! Tutorial <https://docs.advantagescope.org/tutor
 2. Publishing Robot Pose & Field Location Data
 ----------------------------------------------
 
-To display where your robot is on the field—along with target locations, AprilTag vision estimates, or autonomous paths—publish WPILib ``Pose2d`` (or ``Pose3d``) objects from your subsystem's ``periodic()`` method using WPILib 2027's ``Telemetry`` API:
+To display where your robot is on the field—along with target locations, AprilTag vision estimates, or autonomous paths—log WPILib ``Pose2d`` (or ``Pose3d``) objects directly using WPILib 2027's ``Telemetry`` API. Because ``Pose2d`` implements ``StructSerializable``, ``Telemetry.log(...)`` automatically packs it into a structured entry without manually unpacking X, Y, and rotation arrays:
 
 .. code-block:: java
 
    import org.wpilib.math.geometry.Pose2d;
    import org.wpilib.math.geometry.Rotation2d;
    import org.wpilib.telemetry.Telemetry;
+   import org.wpilib.telemetry.TelemetryTable;
 
    public class DriveTelemetry {
+       private static final TelemetryTable m_fieldTable = Telemetry.getTable("Field");
+
        // Example static field target location (x = 4.5 m, y = 2.5 m, heading = 0 deg)
        private static final Pose2d SCORING_TARGET =
            new Pose2d(4.5, 2.5, Rotation2d.fromDegrees(0.0));
 
-       public static void publishFieldData(Pose2d odometryPose, Pose2d visionPose) {
+       public static void logFieldData(Pose2d odometryPose, Pose2d visionPose) {
            // Current estimated robot pose on the field
-           Telemetry.publish("Field/RobotPose", odometryPose);
+           m_fieldTable.log("RobotPose", odometryPose);
 
            // Optional vision pose estimate for comparing against wheel odometry
-           Telemetry.publish("Field/VisionPose", visionPose);
+           m_fieldTable.log("VisionPose", visionPose);
 
            // Field location / target waypoint to overlay on the 2D or 3D field
-           Telemetry.publish("Field/ScoringTarget", SCORING_TARGET);
+           m_fieldTable.log("ScoringTarget", SCORING_TARGET);
        }
    }
 
@@ -59,10 +62,10 @@ To display where your robot is on the field—along with target locations, April
 3. Visualizing Poses & Field Locations in AdvantageScope
 --------------------------------------------------------
 
-Once your robot or simulator is publishing ``Pose2d`` / ``Pose3d`` topics (or you have opened a ``.wpilog`` file containing them):
+Once your robot or simulator is logging ``Pose2d`` / ``Pose3d`` topics (or you have opened a ``.wpilog`` file containing them):
 
 1. Click the ``+`` button in AdvantageScope's tab bar to add a **2D Field** tab (for a top-down map) or a **3D Field** tab (for spatial 3D visualization with field elements and AprilTags).
-2. In the left sidebar, expand your telemetry namespace (for example, ``Field/`` or ``Mechanisms/swerve/field/``).
+2. In the left sidebar, expand your telemetry namespace (for example, ``NT/Telemetry/Field/`` or ``Mechanisms/swerve/field/``).
 3. Drag ``Field/RobotPose`` into the **Poses** section of the field tab to display the robot moving across the field.
 4. Drag additional field locations—such as ``Field/VisionPose`` (styled as a ghost robot) or ``Field/ScoringTarget`` (styled as a target marker)—into the **Poses** list to compare your odometry against vision estimates and target field coordinates.
 5. Use the field tab settings to select the current FRC game field layout and verify alliance orientation.
@@ -76,7 +79,7 @@ Once your robot or simulator is publishing ``Pose2d`` / ``Pose3d`` topics (or yo
    **Goal**: Record a full WPILib 2027 ``.wpilog`` session and visualize telemetry, robot pose, and a field target location in AdvantageScope.
 
    1. Enable ``DataLogManager.start()`` and ``DriverStation.startDataLog(DataLogManager.getLog())`` in ``Robot.java``.
-   2. Publish your swerve robot's ``Pose2d`` (``Field/RobotPose``), at least one target field location (``Field/ScoringTarget``), and two numeric subsystem metrics using ``Telemetry.publish(...)`` or ``TelemetryTable``.
+   2. Log your swerve robot's ``Pose2d`` (``Field/RobotPose``), at least one target field location (``Field/ScoringTarget``), and two numeric subsystem metrics using ``Telemetry.log(...)`` or a ``TelemetryTable``.
    3. Run the WPILib Simulator (or drive on blocks during bench testing) and connect AdvantageScope live, following the `Hello, Telemetry! Tutorial <https://docs.advantagescope.org/tutorials/hello-telemetry/>`_.
    4. Build a layout with:
 
@@ -90,6 +93,7 @@ References
 
 * `AdvantageScope — "Hello, Telemetry!" Tutorial <https://docs.advantagescope.org/tutorials/hello-telemetry/>`_
 * `AdvantageScope Documentation Home <https://docs.advantagescope.org/>`_
+* `WPILib Telemetry API Design & Migration Guide <https://github.com/wpilibsuite/allwpilib/blob/main/telemetry/doc/telemetry.md#migration-from-wpilib-2026>`_
 * `WPILib 2027 Yearly Changelog <https://docs.wpilib.org/en/2027/docs/yearly-overview/yearly-changelog.html>`_
 * :doc:`/course/wpilib_2027/telemetry_tunables`
 * :doc:`/course/swerve_yagsl/odometry`
