@@ -48,7 +48,7 @@ Authoring Style Guide
 
   .. code-block:: java
 
-     Telemetry.publish("Shooter/CurrentRPM", currentRpm);
+     Telemetry.log("Shooter/CurrentRPM", currentRpm);
 
 * **Internal cross-references**: Use Sphinx's ``:doc:`` role instead of hardcoded ``.html`` links:
 
@@ -72,7 +72,7 @@ Authoring Style Guide
 
            .. code-block:: java
 
-              Telemetry.publish("Odometry/X", x);
+              Telemetry.log("Odometry/X", x);
 
         .. tab-item:: 2026 WPILib (Legacy)
 
