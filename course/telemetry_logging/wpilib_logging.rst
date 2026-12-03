@@ -47,15 +47,12 @@ When a subsystem publishes multiple related values every loop, store a ``Telemet
 
 .. code-block:: java
 
-   public final class DriveSubsystem extends SubsystemBase {
+   public final class SwerveDriveSubsystem extends SubsystemBase {
        private final TelemetryTable m_telemetry = Telemetry.getTable("Drive");
 
        @Override
        public void periodic() {
-           m_telemetry.log("leftVelocity", m_leftEncoder.getRate());
-           m_telemetry.log("rightVelocity", m_rightEncoder.getRate());
-           m_telemetry.log("estimatedPose", m_poseEstimator.getEstimatedPosition());
-           m_telemetry.log("ready", atVelocity());
+           m_telemetry.log("estimatedPose", drive.getPose());
        }
    }
 
