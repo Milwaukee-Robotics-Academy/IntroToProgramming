@@ -48,11 +48,11 @@ When a subsystem publishes multiple related values every loop, store a ``Telemet
 .. code-block:: java
 
    public final class SwerveDriveSubsystem extends SubsystemBase {
-       private final TelemetryTable m_telemetry = Telemetry.getTable("Drive");
+       private final TelemetryTable TELEMETRY = Telemetry.getTable("Drive");
 
        @Override
        public void periodic() {
-           m_telemetry.log("estimatedPose", drive.getPose());
+           TELEMETRY.log("estimatedPose", drive.getPose());
        }
    }
 
