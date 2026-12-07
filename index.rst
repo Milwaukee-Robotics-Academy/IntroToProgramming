@@ -44,7 +44,7 @@ Resources
 
 .. toctree::
    :maxdepth: 2
-   :caption: 1. Choose Your Track
+   :caption: 1. :doc:`course/index` Choose Your Track
    :hidden:
 
    course/tracks/windows/index
