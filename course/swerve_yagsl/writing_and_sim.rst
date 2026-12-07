@@ -18,13 +18,26 @@ Use the YAGSL example project as your starting point:
 2. Test in the WPILib Simulator & AdvantageScope
 ------------------------------------------------
 
-Simulating your swerve drive lets you catch inverted axes, bad configs, and command binding issues safely on your laptop:
+Simulating your swerve drive lets you catch inverted axes, bad configs, and command binding issues safely before deploying to hardware:
 
-1. Follow `Step 5 — Test the Code <https://yagsl.yassrobotics.com/get-started/05-test-the-code>`_ to start the WPILib Robot Simulator.
-2. Open **AdvantageScope** and connect to your running simulator.
-3. Switch to the **2D Field** tab in AdvantageScope.
-4. Drag and drop the robot pose from the left-hand topic tree (``Mechanisms/swerve/field/Robot``) into the **Poses** section under the **2D Field** tab.
-5. Enable Teleop in the Simulator GUI and drive with your controller (or keyboard) to confirm the robot translates and rotates smoothly in the expected directions.
+.. tab-set::
+
+   .. tab-item:: Windows
+      :sync: windows
+
+      1. Follow `Step 5 — Test the Code <https://yagsl.yassrobotics.com/get-started/05-test-the-code>`_ to start the WPILib Robot Simulator locally.
+      2. Open **AdvantageScope** and connect to your running simulator (**File** -> **Connect to Simulator**).
+      3. Switch to the **2D Field** tab in AdvantageScope.
+      4. Drag and drop the robot pose from the left-hand topic tree (``Mechanisms/swerve/field/Robot``) into the **Poses** section under the **2D Field** tab.
+      5. Enable Teleop in the Simulator GUI and drive with your controller (or keyboard) to confirm the robot translates and rotates smoothly in the expected directions.
+
+   .. tab-item:: Chromebook
+      :sync: chromebook
+
+      1. In your GitHub Codespaces terminal, run ``./gradlew build`` (and ``./gradlew test``) to confirm your YAGSL code compiles with zero errors.
+      2. Commit and push your branch to GitHub (``git push``).
+      3. Check out your branch on a **shared team Windows workstation** (see :doc:`/course/tracks/chromebook/sim_and_deploy`) to launch the WPILib Sim GUI and **AdvantageScope**.
+      4. In AdvantageScope on the Windows workstation, switch to the **2D Field** tab, drag ``Mechanisms/swerve/field/Robot`` into **Poses**, and verify Teleop driving directions.
 
 .. admonition:: Software Lab 3 — Swerve Simulation Check
 

@@ -20,8 +20,9 @@ Passing ``-W`` treats warnings as errors (matching Read the Docs' ``fail_on_warn
 Directory Structure
 -------------------
 
-* ``index.rst`` — Landing page and top-level navigation.
-* ``course/getting_started/`` — Environment setup, GitHub onboarding, and Git/VS Code workflow.
+* ``index.rst`` — Landing page, Windows/Chromebook track selector, and top-level navigation.
+* ``course/tracks/windows/`` — Standard Windows onboarding (WPILib 2027 installer, local VS Code/Git, local simulation & deploy).
+* ``course/tracks/chromebook/`` — Chromebook onboarding (GitHub Codespaces, browser Git workflow, push-to-team-laptop deploy).
 * ``course/wpilib_2027/`` — WPILib 2027 / Systemcore breaking changes, Telemetry & Tunables API, and 2026 code migration.
 * ``course/swerve_yagsl/`` — YAGSL swerve setup, configuration, simulation in AdvantageScope, and odometry.
 * ``course/testing/`` — Safety checklist and robot bench-testing workflow.
@@ -62,22 +63,20 @@ Authoring Style Guide
 
      .. youtube:: Jd29kzjclV0
 
-* **Tabs**: Use ``sphinx_design`` tab sets for side-by-side comparisons (e.g., 2026 vs. 2027 APIs):
+* **Tabs & Track Sync**: Use ``sphinx_design`` tab sets for side-by-side comparisons. For OS-specific instructions across shared modules, use ``:sync: windows`` and ``:sync: chromebook`` so a student's track choice persists across pages:
 
   .. code-block:: rst
 
      .. tab-set::
 
-        .. tab-item:: 2027 WPILib
+        .. tab-item:: Windows
+           :sync: windows
 
-           .. code-block:: java
+           Run ``WPILib: Build Robot Code`` in local WPILib VS Code.
 
-              Telemetry.log("Odometry/X", x);
+        .. tab-item:: Chromebook
+           :sync: chromebook
 
-        .. tab-item:: 2026 WPILib (Legacy)
-
-           .. code-block:: java
-
-              SmartDashboard.putNumber("Odometry/X", x);
+           Run ``./gradlew build`` in the GitHub Codespaces terminal.
 
 * **Versioning**: Keep one canonical filename per topic on ``main`` instead of creating ``_2026`` / ``_2027`` file copies. Use Git branches or tags with Read the Docs versioning for prior seasons.

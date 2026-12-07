@@ -8,19 +8,33 @@ Start by reading the official `AdvantageScope "Hello, Telemetry!" Tutorial <http
 1. Connecting to Live Telemetry or Opening a Log
 ------------------------------------------------
 
-You can use AdvantageScope in two modes:
+.. tab-set::
 
-* **Live Mode (Bench Testing & Simulation)**:
+   .. tab-item:: Windows
+      :sync: windows
 
-  1. Start the WPILib Robot Simulator (or connect your laptop to the robot's network).
-  2. In AdvantageScope, choose **File** -> **Connect to Simulator** (or **File** -> **Connect to Robot** using your team number / NetworkTables 4).
-  3. Expand ``NT/Telemetry/`` in the left sidebar (the default NetworkTables prefix registered by ``RobotBase``) to browse your ``Telemetry`` and ``TelemetryTable`` entries in real time.
+      You can run Desktop AdvantageScope locally in two modes:
 
-* **Log Replay Mode (Post-Test & Post-Match Analysis)**:
+      * **Live Mode (Bench Testing & Simulation)**:
 
-  1. Download the ``.wpilog`` file recorded by ``DataLogManager`` (or open the log created during simulation).
-  2. In AdvantageScope, choose **File** -> **Open Log(s)...** and select the ``.wpilog`` file.
-  3. Scrub through the timeline to inspect exactly what happened at any millisecond of the run.
+        1. Start the WPILib Robot Simulator (or connect your laptop to the robot's network).
+        2. In AdvantageScope, choose **File** -> **Connect to Simulator** (or **File** -> **Connect to Robot** using your team number / NetworkTables 4).
+        3. Expand ``NT/Telemetry/`` in the left sidebar (the default NetworkTables prefix registered by ``RobotBase``) to browse your ``Telemetry`` and ``TelemetryTable`` entries in real time.
+
+      * **Log Replay Mode (Post-Test & Post-Match Analysis)**:
+
+        1. Download the ``.wpilog`` file recorded by ``DataLogManager`` (or open the log created during simulation).
+        2. In AdvantageScope, choose **File** -> **Open Log(s)...** and select the ``.wpilog`` file.
+        3. Scrub through the timeline to inspect exactly what happened at any millisecond of the run.
+
+   .. tab-item:: Chromebook
+      :sync: chromebook
+
+      Because Desktop AdvantageScope and the WPILib Sim GUI require a Windows/macOS/Linux desktop environment:
+
+      1. Write and compile your ``Telemetry`` / ``DataLogManager`` code in **GitHub Codespaces** (``./gradlew build``) and push your branch to GitHub.
+      2. Pull your branch on a **shared team Windows workstation** (see :doc:`/course/tracks/chromebook/sim_and_deploy`) to connect **AdvantageScope** live to the WPILib Simulator or the physical robot.
+      3. After a bench test or match, review the recorded ``.wpilog`` file together on the team Windows workstation—then return to Codespaces on your Chromebook to fix issues and push updates.
 
 Following the `Hello, Telemetry! Tutorial <https://docs.advantagescope.org/tutorials/hello-telemetry/>`_, start with a **Line Graph** tab to plot numeric signals (for example, desired vs. measured wheel velocity or flywheel RPM) alongside a **Table** or **Statistics** tab for exact values.
 
