@@ -15,6 +15,8 @@ By the end of this module, you will be able to:
 
 .. toctree::
    :maxdepth: 1
+   :caption: Contents:
 
+   observability
    wpilib_logging
    advantagescope_field
