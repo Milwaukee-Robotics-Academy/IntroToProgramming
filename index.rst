@@ -44,9 +44,9 @@ Resources
 
 .. toctree::
    :maxdepth: 2
+   :caption: 1. Choose Your Track
    :hidden:
 
-   /index
    course/tracks/windows/index
    course/tracks/chromebook/index
 
