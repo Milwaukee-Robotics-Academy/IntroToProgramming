@@ -40,7 +40,8 @@ Resources
 
 * :doc:`course/about/about_mra`
 * :doc:`course/about/getting_help`
-* `Milwaukee Robotics Academy Signup <https://www.milwaukeeroboticsacademy.org/programs>`_
+* :doc:`course/about/firewall_allowlist`
+* `Milwaukee Robotics Academy Signup <https://www.milwaukeeroboticsacademy.org/programs/team-signup>`_
 
 .. toctree::
    :maxdepth: 2
@@ -92,4 +93,5 @@ Resources
 
    course/about/about_mra
    course/about/getting_help
-   Milwaukee Robotics Academy Signup <https://www.milwaukeeroboticsacademy.org/programs>
+   course/about/firewall_allowlist
+   Milwaukee Robotics Academy Signup <https://www.milwaukeeroboticsacademy.org/programs/team-signup>

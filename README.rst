@@ -28,7 +28,7 @@ Directory Structure
 * ``course/testing/`` — Safety checklist and robot bench-testing workflow.
 * ``course/telemetry_logging/`` — WPILib 2027 data logging (``.wpilog``), ``TelemetryTable`` patterns, and AdvantageScope field pose visualization.
 * ``course/ai_in_frc/`` — Responsible AI workflow, line-by-line code review checklist, and AI code audit lab for FRC 2027.
-* ``course/about/`` — About FIRST, Milwaukee Robotics Academy, and FRC help resources.
+* ``course/about/`` — About FIRST, Milwaukee Robotics Academy, FRC help resources, and the school firewall IT allowlist.
 
 Authoring Style Guide
 ---------------------

@@ -26,6 +26,10 @@ If you are using a school-managed Chromebook, verify that Chrome can reach all r
 * `FRC Community <https://frc-community.org/>`_, `FRC Discord <https://discord.gg/frc>`_, and `FIRST Robotics YouTube <https://www.youtube.com/user/FIRSTRobotics>`_ — Tutorials and community help.
 * `FRC Design <https://frcdesign.org>`_ and `Onshape <https://onshape.com>`_ — Browser-based CAD tools (also Chromebook-friendly).
 
+.. tip::
+
+   Need a complete domain, WebSocket, and Codespaces allowlist for your school IT department? See :doc:`/course/about/firewall_allowlist`.
+
 3. Java & WPILib Build Environment in Codespaces
 ------------------------------------------------
 

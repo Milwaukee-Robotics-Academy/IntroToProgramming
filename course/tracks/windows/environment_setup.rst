@@ -31,3 +31,7 @@ If you are working on a school or managed laptop, make sure your network allows 
 * `YAGSL Documentation <https://yagsl.yassrobotics.com/>`_ and `YAGSL Configuration Tool <https://config.yagsl.com/>`_ — Generating and configuring swerve drive files.
 * `FRC Community <https://frc-community.org/>`_, `FRC Discord <https://discord.gg/frc>`_, and `FIRST Robotics YouTube <https://www.youtube.com/user/FIRSTRobotics>`_ — Community tutorials and support.
 * `FRC Design <https://frcdesign.org>`_ and `Onshape <https://onshape.com>`_ — Optional CAD reference and collaboration tools.
+
+.. tip::
+
+   Need a complete list of domains, Maven/Gradle servers, vendor firmware hosts, and ports for your school IT department? See :doc:`/course/about/firewall_allowlist`.
