@@ -45,8 +45,8 @@ Resources
 .. toctree::
    :maxdepth: 2
    :hidden:
-   
-   coursse/index
+
+   course/index
    course/tracks/windows/index
    course/tracks/chromebook/index
 
