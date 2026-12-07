@@ -46,7 +46,7 @@ Resources
    :maxdepth: 2
    :hidden:
 
-   index
+   /index
    course/tracks/windows/index
    course/tracks/chromebook/index
 
